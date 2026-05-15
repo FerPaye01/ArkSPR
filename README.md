@@ -1,75 +1,55 @@
-# Template de Proyectos
+# ArkSPR - SRS Generator
 
-> Plantilla base para proyectos web con configuración completa de Antigravity (skills, rules, workflows)
+ArkSPR is an intelligent assistant designed to generate Software Requirements Specification (SRS) documents. Using Gemini's reasoning capabilities, it interacts with users to extract functional and non-functional requirements and outputs a structured document.
 
-## 📁 Estructura del Proyecto
+## 📁 Project Structure
 
 ```
 ├── .agent/
-│   ├── rules/                          # Reglas del proyecto (8 archivos)
-│   │   ├── RULES.md                    # Índice
-│   │   ├── topologia-agentes.md        # 🎭 Roles
-│   │   ├── instrucciones-comportamiento.md # 📜 Convenciones
-│   │   ├── principios-simplicidad.md   # 🔧 Código
-│   │   ├── principios-responsive.md    # 📱 Responsive
-│   │   ├── stack-tecnologico.md        # 📦 Stack
-│   │   ├── decisiones-pendientes.md    # 📋 Decisiones
-│   │   └── detector-tecnologias.md     # 🔍 Detecta tecnologías
-│   │
-│   ├── skills/                         # Habilidades del agente (3 skills)
-│   │   ├── creador-skills/             # Crea skills desde docs
-│   │   ├── gestor-rules/               # Gestiona rules
-│   │   └── monitor-skills/             # Monitorea y actualiza skills
-│   │
-│   └── workflows/                      # Flujos automatizados (6 workflows)
-│       ├── iniciar-proyecto.md
-│       ├── agregar-componente.md
-│       ├── crear-skill-conocimiento.md
-│       ├── crear-skill-conocimiento-documentado.md
-│       ├── actualizar-skill-conocimiento.md
-│       └── actualizar-skill-conocimiento-documentado.md
+│   ├── rules/                          # Project rules
+│   └── workflows/                      # Automated workflows
 │
 ├── src/
-│   ├── utils/logger.js                 # Sistema de logs
-│   └── styles/variables.css            # Variables CSS responsive
+│   ├── orchestrator/                   # LangGraph orchestration logic
+│   └── app.py                          # Streamlit frontend
 │
+├── requirements.txt                    # Python dependencies
 └── README.md
 ```
 
-## 🛠️ Skills Disponibles
+## 🛠️ Tech Stack
 
-| Skill | Propósito |
-|-------|-----------|
-| `creador-skills` | Crea skills desde documentación |
-| `gestor-rules` | Gestiona `.agent/rules/` |
-| `monitor-skills` | Monitorea y mejora skills |
+- **LLM:** Gemini 1.5 Pro (via `google-genai`)
+- **Orchestration:** LangGraph (StateGraph)
+- **Structured Data:** PydanticAI
+- **Frontend:** Streamlit
+- **Tools:** MCP (Model Context Protocol)
+- **Document Rendering:** Carbone.io
+- **Diagrams:** PlantUML
 
-## 📋 Workflows
+## 🚀 Getting Started
 
-| Comando | Descripción |
-|---------|-------------|
-| `/iniciar-proyecto` | Configura estructura inicial |
-| `/agregar-componente` | Añade componente con estilos |
-| `/crear-skill-conocimiento` | Crea skill con fuente del usuario |
-| `/crear-skill-conocimiento-documentado` | Crea skill buscando docs online |
-| `/actualizar-skill-conocimiento` | Actualiza skill existente |
-| `/actualizar-skill-conocimiento-documentado` | Actualiza skill con docs online |
+1. Create a virtual environment:
+   ```bash
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Set your API Key:
+   ```bash
+   export GEMINI_API_KEY='your_api_key_here'
+   ```
+4. Run the app:
+   ```bash
+   streamlit run src/app.py
+   ```
 
-## 🎯 Convenciones (English Naming)
+## 🎯 Conventions
 
-- **Variables:** `camelCase` → `userData`, `flashcardList`
-- **Funciones:** `camelCase` → `getFlashcard()`, `saveData()`
-- **Archivos:** `camelCase` → `flashcardList.js`
-- **Logs:** `logInfo()`, `logSequence()`, `logError()`
-- **Comentarios:** En español
-- **Sin tests:** Validar con logs
-
-## 📦 Stack
-
-> ⚠️ Pendiente de confirmar
-
-Ver `.agent/rules/stack-tecnologico.md`
-
-## 🚀 Reutilización
-
-La carpeta `.agent/` es 100% portable para otros proyectos.
+- **Language:** Python 3.12+
+- **Naming:** `snake_case` for variables and functions.
+- **Typing:** Use type hints and Pydantic for data validation.
+- **Logs:** Use standard Python `logging`.
